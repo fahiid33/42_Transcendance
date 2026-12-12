@@ -1,52 +1,37 @@
-# 42-TRANSCENDANCE
+# ft_transcendence
 
-## Description
+Real-time multiplayer Pong with chat, built as the final web project of the 42 Network curriculum at 1337. Team of three.
 
-This project aims to create a comprehensive web application for gaming and social interaction, with a primary focus on Pong gameplay. The platform includes features for user authentication, account management, chat functionality, and real-time multiplayer Pong gameplay. It emphasizes security, user engagement, and seamless gameplay experience.
+**Stack:** NestJS · React · PostgreSQL (Prisma) · Socket.IO · Docker Compose
 
-## Features
+## What it does
 
-### Security Concerns
-- All passwords stored in the database are encrypted for enhanced security.
-- Implemented protections against SQL injections to safeguard the website's integrity.
-- Utilized server-side validation for forms and user inputs to prevent malicious activities.
+- **Sign-in:** 42 intranet OAuth (Passport), JWT sessions, and optional two-factor authentication with an authenticator app (TOTP).
+- **Live game:** multiplayer Pong over WebSockets, with matchmaking, power-ups and different maps.
+- **Chat:** public, private and password-protected channels, direct messages, blocking, and channel roles (owner, admin) with ban, kick and timed mute.
+- **Profiles:** display names, avatars, friends and online status, match history, wins, losses and ladder level.
+- **Security basics:** hashed passwords (bcrypt), server-side validation of inputs (class-validator), and parameterised queries through Prisma.
 
-### User Account
-- Users can log in using the OAuth system of 42 intranet for streamlined authentication.
-- Ability for users to choose a unique display name.
-- Comprehensive user profile with statistics, including victories, losses, ladder level, and achievements.
-- Option for users to upload or generate avatars.
-- Support for 2-factor authentication methods like Google Authenticator or SMS.
-- Users can add friends, view their status, and access match history.
+## Architecture
 
-### Chat
-- Creation of public/private/protected channels.
-- Direct messaging capability between users.
-- Ability to block other users, ensuring privacy and control over interactions.
-- Channel ownership management with password setting and administrator privileges.
-- Administrators can ban, kick or mute users for a specified duration but not channel owners.
-- Integration with Pong gameplay, allowing users to initiate matches and view player profiles directly from the chat interface.
+| Service | Tech | Port |
+|---|---|---|
+| `front-end` | React | 3000 |
+| `back-end` | NestJS REST API + Socket.IO gateway | 3001 |
+| `dev-db` | PostgreSQL 16 | internal |
 
-### Game
-- Live multiplayer Pong gameplay directly on the website.
-- Match-making system for automatic pairing of players.
-- Customization options for gameplay, including power-ups and different maps.
-- Responsive design for optimal user experience across devices.
-- Consideration for network issues, ensuring smooth gameplay despite disconnects or lag.
+## Run it locally
 
-## Technologies Used
+1. Clone the repository.
+2. Create `back-end/.env` with the database connection and your 42 OAuth app credentials.
+3. Start everything:
 
-- Backend: NestJS
-- Frontend: React
-- Database: PostgreSQL
+   ```bash
+   docker compose up --build
+   ```
 
-## Installation
-
-1. Clone the repository from GitHub.
-3. Configure environment variables for database connection and OAuth authentication.
-4. Run the application using `docker compose up --build`
-
+4. Open http://localhost:3000.
 
 ## Contact
 
-For any inquiries or support, please contact [fahdstitu123@gmail.com](fahdstitu123@gmail.com).
+Fahd Stitou · [Portfolio](https://fahd-stitou-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/fahdstitu/)
